@@ -5,7 +5,7 @@ const Requests = (() => {
       "id": "windows",
       "code": "PC-01",
       "label": "Windows PC or laptop",
-      "description": "Setup, slow performance, software, updates, and everyday Windows problems.",
+      "description": "Slow startups, software issues, updates and new PC setup.",
       "problems": [
         "It is running slowly",
         "It will not start correctly",
@@ -17,7 +17,7 @@ const Requests = (() => {
       "id": "network",
       "code": "NET-02",
       "label": "Printer or Wi-Fi",
-      "description": "Printer setup, connection problems, and help with home Wi-Fi.",
+      "description": "Set up a printer or troubleshoot a network that keeps dropping.",
       "problems": [
         "The printer will not print",
         "Wi-Fi is slow or disconnecting",
@@ -29,7 +29,7 @@ const Requests = (() => {
       "id": "gaming",
       "code": "GAME-03",
       "label": "Gaming PC or console",
-      "description": "Setup, performance problems, connections, controllers, and accessories.",
+      "description": "Game crashes, slow performance and controller connections.",
       "problems": [
         "Games are slow or crashing",
         "The system will not start",
@@ -41,7 +41,7 @@ const Requests = (() => {
       "id": "smart-home",
       "code": "HOME-04",
       "label": "Smart-home device",
-      "description": "Setup and basic troubleshooting for smart home devices and their apps.",
+      "description": "Connect a device, pair its app or get it responding again.",
       "problems": [
         "The device will not connect",
         "The app or account is not working",

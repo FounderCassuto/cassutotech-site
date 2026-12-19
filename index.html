@@ -28,47 +28,54 @@
   <a class="skip" href="#main">Skip to content</a>
   <header class="mast">
     <div class="wrap bar">
-      <a class="brand" href="#top"><img src="cassutotech-mark.svg" alt="" width="52" height="52">Cassuto<strong>Tech</strong></a>
-      <nav aria-label="Sections">
-        <a href="#help">Diagnose</a><a href="#prepare">Before a visit</a>
-        <a href="#standards">Work terms</a><a href="#contact">Contact</a>
+      <a class="brand" href="#top"><img src="cassutotech-mark.svg" alt="" width="48" height="48">Cassuto<strong>Tech</strong></a>
+      <button id="menu" aria-label="Navigation menu" aria-controls="sections" aria-expanded="false" type="button" hidden><span></span></button>
+      <nav id="sections" aria-label="Sections">
+        <a href="#help">Services</a>
+        <a href="#standards">How it works</a>
+        <a href="#prepare">Before a visit</a>
+        <a href="#contact">Contact</a>
       </nav>
-      <a class="action" href="#booking">Request a day <span aria-hidden="true">↘</span></a>
+      <a class="action" href="#booking"><span class="wide-title">Request a day</span><span class="short-title">Schedule</span></a>
     </div>
   </header>
   <main id="main" tabindex="-1">
-    <section class="wrap intro" aria-labelledby="greeting">
-      <div>
-        <p class="label">Southern Illinois · Tech support</p>
-        <h1 id="greeting">Hi, I’m Preston<span>.</span></h1>
-        <p>I run CassutoTech. Tell me what’s going wrong with your home or work equipment, and I’ll help you decide what to do next.</p>
-      </div>
-      <dl class="record">
-        <div><dt>Owner</dt><dd>Preston Cassuto</dd></div>
-        <div><dt>Experience</dt><dd>Hands-on IT and data center work</dd></div>
-        <div><dt>Availability</dt><dd>Local and remote, by appointment</dd></div>
-        <div><dt>Call or text</dt><dd><a href="tel:+16188165274">618-816-5274</a></dd></div>
-      </dl>
-    </section>
-    <section id="help" aria-labelledby="help-title">
-      <div class="band">
-        <div class="wrap heading">
-          <div>
-            <p class="label">01 / Diagnose</p>
-            <h2 id="help-title">Let’s narrow down the problem.</h2>
+    <section class="intro" aria-labelledby="greeting">
+      <div class="wrap hero">
+        <div class="pitch">
+          <p class="locale"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg> Southern Illinois</p>
+          <h1 id="greeting">Tech support for <span>home &amp; business.</span></h1>
+          <p>Get help with computers, Wi-Fi and printers from Preston Cassuto, on-site or remotely.</p>
+          <div class="actions">
+            <a class="action" href="#help">Find my issue</a>
+            <a class="outline" href="tel:+16188165274"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l2 5-3 2a15 15 0 0 0 6 6l2-3 5 2v4c0 2-2 3-5 2C9 19 5 15 3 8 2 5 3 3 5 3Z"/></svg> 618-816-5274</a>
           </div>
-          <p>Answer four questions to prepare a message. You can text it to me or use it to request a day.</p>
         </div>
+        <img class="art" src="workstation.svg" width="720" height="545" alt="" fetchpriority="high">
       </div>
-      <div class="wrap stage">
+    </section>
+
+    <section id="help" class="wrap section" aria-labelledby="help-title">
+      <div class="heading">
+        <div>
+          <p class="label">Service guide</p>
+          <h2 id="help-title" tabindex="-1">What needs help?</h2>
+        </div>
+        <p>Choose a device to start. Four quick questions turn your answers into a message you can review before sending.</p>
+      </div>
+      <div class="stage">
         <p id="fallback">For Windows, Wi-Fi, printers, gaming or smart-home support, <a href="#contact">contact Preston directly</a>. Enable JavaScript to use the guide.</p>
         <div id="guide" hidden>
           <div class="row">
-            <p id="progress" class="label" role="status">Question 1 of 4</p>
-            <button id="back" class="plain" type="button" hidden>← Back</button>
+            <div class="tracker"><span id="progress" role="status">Question 1 of 4</span><span id="meter" aria-hidden="true"><i></i><i></i><i></i><i></i></span></div>
+            <button id="back" class="plain" type="button" hidden>Back</button>
           </div>
-          <h3 id="question" tabindex="-1">What needs help?</h3>
+          <h3 id="question" tabindex="-1">Choose your device</h3>
           <div id="answers"></div>
+          <template id="devices"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="1.5"/><path d="M9 21h6m-3-4v4M2 13h20"/></svg>
+            <svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/></svg>
+            <svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6h8c3 0 4 2 5 6l1 5c.5 3-2 4-4 2l-3-3H9l-3 3c-2 2-4.5 1-4-2l1-5c1-4 2-6 5-6ZM6 11h4M8 9v4m7-1h.2m2-2h.2"/></svg>
+            <svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m2 11 10-9 10 9M5 9v12h14V9M9 13a5 5 0 0 1 6 0m-4 3a2 2 0 0 1 2 0"/></svg></template>
           <form id="details" method="post" autocomplete="off" hidden>
             <div class="fields">
               <label>First name<input name="first" required maxlength="60" autocomplete="given-name"></label>
@@ -96,8 +103,8 @@
     <section id="booking" aria-labelledby="booking-title">
       <div class="wrap section">
         <div class="heading">
-          <div><p class="label">02 / Schedule</p><h2 id="booking-title" tabindex="-1">Request a service day.</h2></div>
-          <p>I’ll confirm your day or suggest another opening. A request doesn’t reserve a time, authorize access or trigger a charge.</p>
+          <div><p class="label">Scheduling</p><h2 id="booking-title" tabindex="-1">Request a service day.</h2></div>
+          <p>Choose a preferred date and an optional backup. I’ll confirm your day or suggest another opening.</p>
         </div>
         <p id="offline">Please <a href="#contact">call, text or email</a> with your device, town and preferred day.</p>
         <div id="scheduler" hidden>
@@ -105,8 +112,8 @@
           <fieldset id="paths">
             <legend>Who is this request for?</legend>
             <div class="paths">
-              <label><input type="radio" name="path" value="personal"><span>Personal or home</span></label>
-              <label><input type="radio" name="path" value="company"><span>Company or organization</span></label>
+              <label><input type="radio" name="path" value="personal"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m2 11 10-9 10 9M5 9v12h14V9M9 13a5 5 0 0 1 6 0m-4 3a2 2 0 0 1 2 0"/></svg><span>Personal or home</span></label>
+              <label><input type="radio" name="path" value="company"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V3h10v18m0-12h5v12M9 7h2M9 11h2M9 15h2"/></svg><span>Company or organization</span></label>
             </div>
           </fieldset>
           <form id="request" method="post" autocomplete="off" hidden>
@@ -156,35 +163,46 @@
               <button type="button" class="plain reset">Clear all</button>
             </div>
           </div>
-          <p id="signing"><strong>Sign first. Pay second.</strong> Once we agree on the scope and price, I’ll send the appropriate Square agreement for signature, then a separate invoice. You won’t enter payment details here.</p>
+          <p id="signing"><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 8 3v6c0 6-5 9-8 11-3-2-8-5-8-11V5zm-4 9 3 3 5-5"/></svg><span>A request doesn’t reserve a time, grant remote access or authorize a payment. You’ll sign a Square agreement before I send an invoice.</span></p>
         </div>
       </div>
     </section>
-    <section class="wrap section" id="prepare" aria-labelledby="prepare-title">
-      <p class="label">03 / Before a visit</p>
-      <h2 id="prepare-title">What to have ready.</h2>
-      <ol class="steps">
-        <li><strong>Device and accessories</strong>Keep the charger, cables and anything connected to the problem nearby.</li>
-        <li><strong>Your own sign-in</strong>Enter passwords yourself. For remote help, confirm the session with me before granting access.</li>
-        <li><strong>A recent backup</strong>Protect important files first. Let me know if you’re unsure how or the device won’t start.</li>
-      </ol>
-    </section>
-    <section class="band" id="standards" aria-labelledby="terms-title">
-      <div class="wrap section">
-        <p class="label">04 / Work terms</p>
-        <h2 id="terms-title">No surprise work.</h2>
-        <ol class="steps">
-          <li><strong>Review the problem</strong>I’ll explain the next step and expected cost before you decide.</li>
-          <li><strong>Approve changes</strong>If the scope changes, I’ll ask before doing extra work or buying parts.</li>
-          <li><strong>Check the result</strong>We’ll go over what changed and what to watch for afterward.</li>
-        </ol>
-        <p class="boundary">Please ask first about parts, severe physical damage, data recovery or work outside the guide.</p>
+    <section id="standards" class="band" aria-labelledby="terms-title">
+      <div class="wrap section approach">
+        <div>
+          <p class="label">How it works</p>
+          <h2 id="terms-title">Work directly with Preston.</h2>
+          <p>I’m Preston, the owner of CassutoTech. My background is in hands-on IT support and data center work. When you reach out, you’ll speak with me directly.</p>
+          <a class="outline" href="#contact">Contact Preston</a>
+        </div>
+        <ul class="principles">
+          <li><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg><div><h3>Choose the right visit</h3><p>I’ll check your location and whether we can solve the issue remotely or need a local visit.</p></div></li>
+          <li><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 8 3v6c0 6-5 9-8 11-3-2-8-5-8-11V5zm-4 9 3 3 5-5"/></svg><div><h3>Agree on the price</h3><p>You’ll know the expected cost before work begins. I’ll ask first if we need extra work or parts.</p></div></li>
+          <li><svg aria-hidden="true" class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 4 4 10-10"/></svg><div><h3>Check the result together</h3><p>We’ll test the device, review what changed and go over anything you should watch for.</p></div></li>
+        </ul>
       </div>
     </section>
-    <section id="contact" class="wrap section" aria-labelledby="contact-title">
+
+    <section class="wrap section prep" id="prepare" aria-labelledby="prepare-title">
+      <div>
+        <p class="label">Before a visit</p>
+        <h2 id="prepare-title">Get ready for support.</h2>
+        <p>For data recovery, severe damage or replacement parts, please check with me before scheduling.</p>
+      </div>
+      <div class="questions">
+        <details open><summary>What should I have nearby?</summary>
+          <p>Have the device, charger, cables and any accessories involved in the problem ready. An exact error message can help narrow things down.</p></details>
+        <details><summary>Do I need to share my password?</summary>
+          <p>No. Enter passwords and verification codes yourself. Never send them by text or email. For remote help, confirm the session with me before granting access.</p></details>
+        <details><summary>Should I back up my files?</summary>
+          <p>Make a recent backup of files you care about. If the device won’t start or you’re unsure how, let me know before we begin.</p></details>
+      </div>
+    </section>
+    <section id="contact" class="contact" aria-labelledby="contact-title">
+      <div class="wrap section">
       <div class="heading">
-        <div><p class="label">05 / Contact</p><h2 id="contact-title">Talk to Preston.</h2></div>
-        <p>Send your town or ZIP code. I’ll confirm travel details for a visit in Southern Illinois or suggest remote help if the job doesn’t need hands-on work.</p>
+        <div><p class="label">Get in touch</p><h2 id="contact-title">Talk to Preston.</h2></div>
+        <p>Tell me what’s wrong and include your town or ZIP code. Local visits in Southern Illinois and remote support are by appointment.</p>
       </div>
       <div class="actions">
         <a class="action" id="call" href="tel:+16188165274">Call 618-816-5274</a>
@@ -197,9 +215,10 @@
         <p>The guide and form prepare a draft in this tab. This page doesn’t send it to a CassutoTech database or save it in site storage. Copy places the text on your clipboard. Opening a draft passes its contents to your chosen app, which may save a copy even if you don’t send it.</p>
         <p>If you send it, I use your details to respond and arrange service. Square handles agreements and invoices separately. Clear all removes entries from this page, not from your clipboard, browser autofill or messaging apps. Contact me above about your information.</p>
       </details>
+      </div>
     </section>
   </main>
-  <footer><div class="wrap bar"><span>© 2026 CassutoTech</span><a href="#top">Back to top ↑</a></div></footer>
+  <footer><div class="wrap bar"><span>© 2026 CassutoTech</span><a href="#top">Back to top</a></div></footer>
   <nav class="dock" aria-label="Quick contact">
     <a href="tel:+16188165274">Call</a><a href="sms:+16188165274">Text</a>
     <a href="mailto:founder.cassutotech@gmail.com">Email</a>

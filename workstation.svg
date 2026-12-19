@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 545" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <title>Connected workstation with a wireless router</title>
+  <defs>
+    <pattern id="grid" width="82" height="42" patternUnits="userSpaceOnUse">
+      <path d="M0 0 82 42M0 42 82 0" stroke="#4386df" stroke-opacity=".17"/>
+      <circle cx="41" cy="21" r="1.7" fill="#619dec" opacity=".4"/>
+    </pattern>
+    <clipPath id="display"><rect x="0" y="0" width="378" height="231" rx="4"/></clipPath>
+    <g id="cap">
+      <rect width="19" height="14" y="2.5" rx="2" fill="#030e2f"/>
+      <rect width="19" height="14" rx="2" fill="#143976" stroke="#719cf3" stroke-width=".7"/>
+    </g>
+    <g id="keyrow">
+      <use href="#cap" x="0"/><use href="#cap" x="23"/><use href="#cap" x="46"/><use href="#cap" x="69"/><use href="#cap" x="92"/><use href="#cap" x="115"/><use href="#cap" x="138"/><use href="#cap" x="161"/><use href="#cap" x="184"/><use href="#cap" x="207"/><use href="#cap" x="230"/><use href="#cap" x="253"/><use href="#cap" x="276"/><use href="#cap" x="299"/>
+    </g>
+    <g id="node">
+      <circle r="8" fill="#0c2c61" stroke="#5685cd"/><circle r="3" fill="#73dcff"/>
+    </g>
+  </defs>
+  <path fill="url(#grid)" d="m-40 288 407-218 390 200v128L463 550H217L-40 426z"/>
+  <g stroke="#316fd3" stroke-width="1.4">
+    <path d="M7 278l62 32 109-56 365 187 140-72 46 24M210 148 53 228l93 48M431 538l268-137 52 27"/>
+    <path d="M39 422l138 71 107-55 100 51 91-47M412 121l100-51 163 83-80 41" stroke-dasharray="4 6"/>
+  </g>
+  <g>
+    <use href="#node" x="69" y="310"/><use href="#node" x="53" y="228"/><use href="#node" x="177" y="493"/>
+    <use href="#node" x="683" y="369"/><use href="#node" x="675" y="153"/><use href="#node" x="512" y="70"/>
+  </g>
+  <!-- A single cable, routed under the computer and out to the access point. -->
+  <path d="m228 283-67-35q-12-6-26 1l-38 20q-12 7 0 14l91 46" stroke="#55cefa" stroke-width="3"/>
+  <path d="m73 355 300 156q17 9 38-1l265-135-333-147Z" fill="#030e27" opacity=".7"/>
+  <!-- Screen surround -->
+  <path d="M288 230 310 24Q312 6 327 13L646 174Q657 180 656 195L635 403 625 410Z" fill="#538df6" stroke="#a5deff" stroke-width="1.8"/>
+  <g transform="matrix(.86 .44 -.1 .94 315 10)">
+    <rect width="396" height="255" rx="12" fill="#030e27" stroke="#82c6ff" stroke-width="2"/>
+    <circle cx="198" cy="6" r="1.7" fill="#57a2fc"/>
+    <g transform="translate(9 12)" clip-path="url(#display)">
+      <rect width="378" height="231" fill="#09215a"/>
+      <path d="M0 0H377L0 166Z" fill="#0d2a6b"/>
+      <g stroke-width="1.4">
+        <path d="M-4 63C83 -44 151 287 240 113S341 -49 391 25" stroke="#2158ca"/>
+        <path d="M-4 67C83 -36 151 284 240 114S341 -42 391 30" stroke="#2158ca"/>
+        <path d="M-4 71C83 -28 151 281 240 115S341 -35 391 35" stroke="#2158ca"/>
+        <path d="M-4 75C83 -20 151 278 240 116S341 -28 391 40" stroke="#2158ca"/>
+        <path d="M-4 79C83 -12 151 275 240 117S341 -21 391 45" stroke="#2158ca"/>
+        <path d="M-4 83C83 -4 151 272 240 118S341 -14 391 50" stroke="#2158ca"/>
+        <path d="M-4 87C83 4 151 269 240 119S341 -7 391 55" stroke="#267cff"/>
+        <path d="M-4 91C83 12 151 266 240 120S341 0 391 60" stroke="#267cff"/>
+        <path d="M-4 95C83 20 151 263 240 121S341 7 391 65" stroke="#267cff"/>
+        <path d="M-4 99C83 28 151 260 240 122S341 14 391 70" stroke="#267cff"/>
+        <path d="M-4 103C83 36 151 257 240 123S341 21 391 75" stroke="#267cff"/>
+        <path d="M-4 107C83 44 151 254 240 124S341 28 391 80" stroke="#48a8ff"/>
+        <path d="M-4 111C83 52 151 251 240 125S341 35 391 85" stroke="#48a8ff"/>
+        <path d="M-4 115C83 60 151 248 240 126S341 42 391 90" stroke="#48a8ff"/>
+        <path d="M-4 119C83 68 151 245 240 127S341 49 391 95" stroke="#48a8ff"/>
+        <path d="M-4 123C83 76 151 242 240 128S341 56 391 100" stroke="#48a8ff"/>
+        <path d="M-4 127C83 84 151 239 240 129S341 63 391 105" stroke="#48a8ff"/>
+        <path d="M-4 131C83 92 151 236 240 130S341 70 391 110" stroke="#78e7fc"/>
+        <path d="M-4 135C83 100 151 233 240 131S341 77 391 115" stroke="#78e7fc"/>
+        <path d="M-4 139C83 108 151 230 240 132S341 84 391 120" stroke="#78e7fc"/>
+        <path d="M-4 143C83 116 151 227 240 133S341 91 391 125" stroke="#78e7fc"/>
+        <path d="M-4 147C83 124 151 224 240 134S341 98 391 130" stroke="#78e7fc"/>
+        <path d="M-4 151C83 132 151 221 240 135S341 105 391 135" stroke="#48bafa"/>
+        <path d="M-4 155C83 140 151 218 240 136S341 112 391 140" stroke="#48bafa"/>
+        <path d="M-4 159C83 148 151 215 240 137S341 119 391 145" stroke="#48bafa"/>
+        <path d="M-4 163C83 156 151 212 240 138S341 126 391 150" stroke="#48bafa"/>
+        <path d="M-4 167C83 164 151 209 240 139S341 133 391 155" stroke="#48bafa"/>
+        <path d="M-4 171C83 172 151 206 240 140S341 140 391 160" stroke="#247dfa"/>
+        <path d="M-4 175C83 180 151 203 240 141S341 147 391 165" stroke="#247dfa"/>
+        <path d="M-4 179C83 188 151 200 240 142S341 154 391 170" stroke="#247dfa"/>
+        <path d="M-4 183C83 196 151 197 240 143S341 161 391 175" stroke="#247dfa"/>
+        <path d="M-4 187C83 204 151 194 240 144S341 168 391 180" stroke="#247dfa"/>
+        <path d="M-4 191C83 212 151 191 240 145S341 175 391 185" stroke="#247dfa"/>
+        <path d="M-4 195C83 220 151 188 240 146S341 182 391 190" stroke="#2354cc"/>
+        <path d="M-4 199C83 228 151 185 240 147S341 189 391 195" stroke="#2354cc"/>
+        <path d="M-4 203C83 236 151 182 240 148S341 196 391 200" stroke="#2354cc"/>
+        <path d="M-4 207C83 244 151 179 240 149S341 203 391 205" stroke="#2354cc"/>
+      </g>
+    </g>
+    <rect x="165" y="246" width="66" height="2" rx="1" fill="#325d9d"/>
+  </g>
+  <!-- Aluminium chassis -->
+  <path d="M81 339v12q1 6 10 11l315 161q12 6 25 0l190-98q8-4 8-10v-10L398 363Z" fill="#4375cf" stroke="#83baff" stroke-width="1.4"/>
+  <path d="M422 513v12l12-4 187-96q8-4 8-10v-10z" fill="#234596"/>
+  <path d="M291 250 629 409 431 510q-12 7-26 0L89 348q-16-9 0-16L272 243Z" fill="#88b7ff" stroke="#c3eaff" stroke-width="2"/>
+  <path d="M282 244 618 415 602 423 266 252Z" fill="#163778"/>
+  <g transform="matrix(.875 .449 -.87 .444 284 266)">
+    <rect x="-7" y="-5" width="335" height="110" rx="6" fill="#295ab6" stroke="#477bd4" stroke-width="2"/>
+    <use href="#keyrow"/>
+    <use href="#keyrow" y="18"/>
+    <use href="#keyrow" y="36"/>
+    <use href="#keyrow" y="54"/>
+    <use href="#keyrow" y="72"/>
+    <rect x="74" y="89" width="162" height="12" rx="3" fill="#112e64" stroke="#6094e4"/>
+    <path d="M1 96h68m172 0h77" stroke="#214889" stroke-width="9" stroke-dasharray="19 5"/>
+    <rect x="93" y="113" width="135" height="63" rx="6" fill="#7baaf7" stroke="#4473bf" stroke-width="1.8"/>
+    <path d="M105 177h110" stroke="#bee5ff" stroke-width="2"/>
+  </g>
+  <path d="m209 410 68 35" stroke="#254c9b" stroke-width="4"/>
+  <path d="m535 465 19-10m12-6 20-10" stroke="#0c2252" stroke-width="5"/>
+  <path d="m492 487 12-6" stroke="#9bf6ff" stroke-width="3"/>
+  <!-- Router and radio signal -->
+  <g transform="translate(19 109)">
+    <path d="m6 114 78 40q8 4 15 0l83-42-93-48Z" fill="#061636"/>
+    <path d="M8 92v19q0 5 6 8l69 35q7 4 14 0l76-39q7-3 7-9V90Z" fill="#123269" stroke="#8cbeff" stroke-width="1.7"/>
+    <path d="m14 86 75-38q5-3 13 0l73 37q10 5 0 10l-76 39q-7 4-15 0L14 98q-12-6 0-12Z" fill="#447ce4" stroke="#b6e5ff" stroke-width="2"/>
+    <path d="m46 90 47-24m-39 28 47-24m-39 28 47-24m-39 28 47-24" stroke="#204a9c" stroke-width="3"/>
+    <path d="M103 142l40-21" stroke="#7ff7ff" stroke-dasharray="2 7" stroke-width="4"/>
+    <path d="M43 82V17M151 82V17" stroke="#92bfff" stroke-width="8"/>
+    <path d="M42 82V17M150 82V17" stroke="#326ada" stroke-width="5"/>
+    <g stroke="#67dfff" stroke-width="5">
+      <path d="M59 0q38-35 76 0M71 12q26-23 52 0M83 24q14-12 28 0"/>
+      <circle cx="97" cy="36" r="3" fill="#67dfff"/>
+    </g>
+  </g>
+  <path d="M556 468l25 13h45l29 15M113 398l-38-20H28M537 88l49-25h67" stroke="#5493ff" stroke-width="1.5"/>
+  <g fill="#e7a274"><circle cx="655" cy="496" r="4"/><circle cx="28" cy="378" r="4"/><circle cx="653" cy="63" r="4"/></g>
+</svg>

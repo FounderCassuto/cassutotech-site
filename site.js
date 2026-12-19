@@ -88,18 +88,19 @@
       'How usable is it right now?', 'Who should I reply to?', 'Review your message.'][step - 1];
     const options = step === 1 ? Requests.routes : step === 2 ? route.problems :
       step === 3 ? Requests.conditions : [];
+    $('#guide').dataset.stage = step;
+    $('#meter').querySelectorAll('i').forEach((part, i) => part.classList.toggle('filled', i < step));
     options.forEach((item, index) => {
       const button = document.createElement('button');
       button.type = 'button';
-      for (const [tag, text] of [
-        ['small', item.code || '0' + step + '-' + (index + 1)],
-        ['strong', item.label || item], ['span', item.description], ['b', '→']
-      ]) {
-        if (!text) continue;
-        const part = document.createElement(tag);
-        part.textContent = text;
-        if (tag === 'b' || tag === 'small') part.setAttribute('aria-hidden', 'true');
-        button.append(part);
+      if (item.label) button.append($('#devices').content.children[index].cloneNode(true));
+      const title = document.createElement('strong');
+      title.textContent = item.label || item;
+      button.append(title);
+      if (item.description) {
+        const description = document.createElement('span');
+        description.textContent = item.description;
+        button.append(description);
       }
       button.addEventListener('click', () => {
         if (step === 1) route = item;
@@ -109,7 +110,7 @@
       });
       answers.append(button);
     });
-    if (move) focus(heading);
+    if (move) focus(step === 1 ? $('#help-title') : heading);
   }
 
   $('#back').onclick = () => showStep(step - 1);
@@ -275,6 +276,26 @@
   $('#guide').hidden = $('#scheduler').hidden = $('#copy-email').hidden = false;
   $('#fallback').hidden = $('#offline').hidden = true;
 
+  const toggle = $('#menu');
+  const mast = $('.mast');
+  function setMenu(open) {
+    toggle.setAttribute('aria-expanded', String(open));
+    mast.classList.toggle('expanded', open);
+  }
+  toggle.hidden = false;
+  toggle.onclick = () => setMenu(!mast.classList.contains('expanded'));
+  document.addEventListener('click', event => {
+    if (!toggle.contains(event.target)) setMenu(false);
+  });
+  mast.addEventListener('focusout', event => {
+    if (event.relatedTarget && !mast.contains(event.relatedTarget)) setMenu(false);
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && mast.classList.contains('expanded')) {
+      setMenu(false);
+      toggle.focus();
+    }
+  });
   const menu = Array.from(document.querySelectorAll('.mast a[href^="#"]'));
   function markSection() {
     const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
