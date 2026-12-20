@@ -3,7 +3,8 @@
 The site is its source. No install, frontend dependencies, build, database, API keys or backend are required. Serve the repository root as static files. Preserve CNAME and the CT mark.
 
 - index.html: copy, service path controls, contacts and metadata. Update telephone and email in the structured data, links and tests together.
-- site.css: responsive layout, spacing, colors and focus indicators.
+- site.css and pages.css: responsive layout, spacing, colors and focus indicators.
+- navigation.js: responsive navigation across service, guide and information pages.
 - requests.js: service choices, Central-time calendar rules, contact validation and draft formatting.
 - site.js: form state, keyboard focus, copy handling and app links. Contact destinations come from the contact section.
 - 404.html: missing-page fallback for a domain-root deployment.
@@ -19,7 +20,7 @@ Serve the site locally with Python 3 (or a trusted local static server):
 
     python3 -m http.server 8080 --bind 127.0.0.1
 
-Visit http://127.0.0.1:8080/ for manual review. Open http://127.0.0.1:8080/tests/browser.html for local-only interaction and width checks. Look for the final PASS for clearing both drafts, not just the first line. This test never opens external handlers. Also check:
+Visit http://127.0.0.1:8080/ for manual review. Open http://127.0.0.1:8080/tests/browser.html for local-only interaction and width checks. Look for ALL DONE with no FAIL lines. This test never opens external handlers. Also check:
 
 1. Test keyboard-only navigation, 200% zoom, narrow and unfolded screens and 1920/2560 desktop widths. Ensure the fixed contact bar does not cover the last action.
 2. Walk the four questions, review, transfer, edit and switch client types. Decline and accept the replace confirmation. Confirm no old dates, organization or contact remain in a new request.
