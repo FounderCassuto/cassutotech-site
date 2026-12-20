@@ -76,7 +76,15 @@ test('static page integrity, script order and no third-party compose endpoints',
   for (const [, id] of html.matchAll(/(?:href="#|aria-(?:labelledby|describedby)=")([^"]+)"/g)) {
     assert.ok(ids.includes(id), id);
   }
-  assert.deepEqual([...html.matchAll(/<script defer src="([^"]+)"/g)].map(m => m[1]), ['navigation.js', 'requests.js', 'site.js']);
+  const scripts = [...html.matchAll(/<script defer src="([^"]+)"/g)].map(m => m[1]);
+  assert.deepEqual(scripts.map(src => src.split('?')[0]), ['navigation.js', 'requests.js', 'site.js']);
+  for (const src of scripts.slice(1)) {
+    const [name, version] = src.split('?v=');
+    const source = read(name);
+    const hash = require('node:crypto').createHash('sha1')
+      .update('blob ' + Buffer.byteLength(source) + '\0' + source).digest('hex');
+    assert.equal(version, hash.slice(0, 8), 'Refresh the script version in index.html for ' + name);
+  }
   assert.match(html, /form-action 'none'/);
   assert.match(html, /tel:\+16188165274/);
   assert.match(html, /mailto:founder.cassutotech@gmail.com/);
