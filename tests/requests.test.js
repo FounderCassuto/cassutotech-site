@@ -3,9 +3,10 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const R = require('../requests');
+const root = path.join(__dirname, '..');
 const day = '2027-01-01';
 const sample = {
-  client: 'Test', organization: 'Example LLC', role: 'Staff', town: 'Testville',
+  client: 'Test', organization: 'Example LLC', role: 'Staff', town: 'Testville', locationState: 'IL',
   device: 'Printer or Wi-Fi', issue: 'Offline & stuck', preferred: day, backup: '',
   delivery: 'email', recipient: 'sample@example.org', mode: 'Remote', period: 'Morning'
 };
@@ -75,10 +76,82 @@ test('static page integrity, script order and no third-party compose endpoints',
   for (const [, id] of html.matchAll(/(?:href="#|aria-(?:labelledby|describedby)=")([^"]+)"/g)) {
     assert.ok(ids.includes(id), id);
   }
-  assert.deepEqual([...html.matchAll(/<script defer src="([^"]+)"/g)].map(m => m[1]), ['requests.js', 'site.js']);
+  assert.deepEqual([...html.matchAll(/<script defer src="([^"]+)"/g)].map(m => m[1]), ['navigation.js', 'requests.js', 'site.js']);
   assert.match(html, /form-action 'none'/);
   assert.match(html, /tel:\+16188165274/);
   assert.match(html, /mailto:founder.cassutotech@gmail.com/);
   assert.doesNotMatch(html + read('site.js') + read('requests.js'),
     /mail\.google|window\.open|innerHTML|localStorage|sessionStorage|fetch\(|sendBeacon|XMLHttpRequest|chatgpt\.site|218-7572/);
+});
+
+test('all local links, assets and anchors resolve',()=>{
+  const files=fs.readdirSync(root);
+  for(const name of files.filter(n=>n.endsWith('.html'))){
+    const html=fs.readFileSync(path.join(root, name),'utf8');
+    assert.equal((html.match(/<h1[ >]/g)||[]).length,1,name);
+    for(const [,link] of html.matchAll(/(?:href|src)="([^"]+)"/g)){
+      if(/^(https?:|mailto:|tel:|sms:)/.test(link))continue;
+      const [pathname,anchor]=link.split('#');
+      const target=pathname.split('?')[0].replace(/^\//,'')||name;
+      assert.ok(files.includes(target),name+' -> '+link);
+      if(anchor) assert.ok(fs.readFileSync(path.join(root, target),'utf8').includes('id="'+anchor+'"'),name+' -> '+link);
+    }
+  }
+});
+
+test('remote requests require Illinois confirmation and flag contradictory state or ZIP', () => {
+  for (const state of ['', 'outside', undefined]) {
+    assert.ok(R.errors({...sample, locationState:state},day).locationState);
+  }
+  for (const town of ['St Louis MO', 'St. Louis, MO 63101', 'Evansville IN', '63101', 'Paducah, Kentucky']) {
+    assert.ok(R.errors({...sample,town},day).town, town);
+  }
+  for (const town of ['Marion, IL', '62959', 'Marion IL 62959', 'Chicago 60601']) {
+    assert.deepEqual(R.errors({...sample,town},day), {});
+  }
+  assert.deepEqual(R.errors({...sample,mode:'Local visit',locationState:''},day), {});
+});
+test('every service page and related article carries its selection into every request link', () => {
+  const routes = {
+    "computer": "computer",
+    "wifi": "wifi",
+    "printer": "printer",
+    "gaming": "gaming",
+    "smart-home": "smart-home",
+    "business": "business",
+    "remote": "remote",
+    "slow": "computer",
+    "drops": "wifi",
+    "offline": "printer",
+    "buying": "computer",
+    "scams": "remote",
+    "prep": null
+  };
+  for (const [id, service] of Object.entries(routes)) {
+    const links=[...fs.readFileSync(path.join(root, id+'.html'),'utf8').matchAll(/href="([^"]*#booking)"/g)];
+    assert.ok(links.length>=3,id);
+    for (const [,url] of links) assert.equal(new URL(url,'https://cassutotech.com/').searchParams.get('service'),service||null,id);
+  }
+});
+test('draft combinations preserve type, mode, issue and agreement preference',()=>{
+  for (const route of R.routes) for (const problem of route.problems)
+  for (const condition of R.conditions)
+  for (const businessType of ['','Small business','Enterprise','Other organization'])
+  for (const delivery of ['email','text','paper'])
+  for (const mode of ['Local visit','Remote','Preston’s recommendation']) {
+    const d={...sample,device:route.label, issue:problem+' '+condition, delivery,mode,businessType,
+      recipient:delivery==='email'?sample.recipient:'6185550123'};
+    assert.deepEqual(R.errors(d,day), {});
+    const text=R.booking(d,businessType?'company':'personal');
+    for(const value of [route.label,d.issue,mode]) assert.ok(text.includes(value));
+    assert.equal(text.includes('Organization type:'),!!businessType);
+    assert.equal(text.includes('Remote location:'),mode==='Remote');
+    assert.equal(text.includes(d.recipient),delivery!=='paper');
+    assert.equal(text.includes('paper agreement'),delivery==='paper');
+  }
+});
+test('dialog controls are on-page; no forced answers or popup confirmations',()=>{
+  const js=fs.readFileSync(path.join(root, 'site.js'),'utf8');
+  assert.doesNotMatch(js,/\bconfirm\s*\(/);
+  assert.match(js,/dialog\.showModal\(/);
 });

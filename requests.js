@@ -95,6 +95,20 @@ const Requests = (() => {
     return '';
   }
 
+  function locationError(town, state) {
+    if (state !== 'IL') return 'Remote support is limited to Illinois. Contact Preston to discuss other options.';
+    const location = town.trim().toUpperCase();
+    const zip = location.match(/(?:^|[ ,])(\d{5})(?:-\d{4})?$/);
+    const region = location.replace(/\d{5}(?:-\d{4})?$/, '').trim().split(/[ ,]+/).pop();
+    const otherStates = 'AL AK AZ AR CA CO CT DE FL GA HI ID IN IA KS KY LA ME MD MA MI MN MS MO MT NE NV NH NJ NM NY NC ND OH OK OR PA RI SC SD TN TX UT VT VA WA WV WI WY DC';
+    if (otherStates.split(' ').includes(region) ||
+        (zip && !/^6[0-2]/.test(zip[1])) ||
+        /(?:^|[ ,])(MISSOURI|KENTUCKY|TENNESSEE|INDIANA|IOWA|WISCONSIN)$/.test(location)) {
+      return 'That location appears to be outside Illinois. Check the town or ZIP, or contact Preston.';
+    }
+    return '';
+  }
+
   function errors(data, minimum = tomorrow()) {
     const result = {};
     if (!validDate(data.preferred, minimum)) result.preferred = 'Choose tomorrow or later (Central time).';
@@ -102,7 +116,11 @@ const Requests = (() => {
       if (!validDate(data.backup, minimum)) result.backup = 'Choose tomorrow or later, or leave blank.';
       else if (data.backup === data.preferred) result.backup = 'Choose a different day or leave blank.';
     }
-    const error = recipientError(data.delivery, data.recipient);
+    if (data.mode === 'Remote') {
+      const message = locationError(data.town, data.locationState);
+      if (message) result[data.locationState === 'IL' ? 'town' : 'locationState'] = message;
+    }
+    const error = data.delivery === 'paper' ? '' : recipientError(data.delivery, data.recipient);
     if (error) result.recipient = error;
     return result;
   }
@@ -111,12 +129,14 @@ const Requests = (() => {
     return [
       'CassutoTech service request',
       path === 'company' ? 'Company: ' + d.organization + ' · Role: ' + d.role : 'Personal or home',
+      path === 'company' && d.businessType && 'Organization type: ' + d.businessType,
       'Name: ' + d.client, 'Location: ' + d.town,
       'Device: ' + d.device, 'Issue: ' + d.issue, 'Support: ' + d.mode,
+      d.mode === 'Remote' && d.locationState === 'IL' && 'Remote location: Illinois (confirmed by requester)',
       'Preferred: ' + dateLabel(d.preferred),
       d.backup && 'Backup: ' + dateLabel(d.backup),
       'Time (Central): ' + d.period,
-      'Square agreement by ' + d.delivery + ': ' + d.recipient,
+      d.delivery === 'paper' ? 'Please arrange a paper agreement.' : 'Square agreement by ' + d.delivery + ': ' + d.recipient,
       'Please confirm availability.'
     ].filter(Boolean).join('\n');
   }
@@ -127,6 +147,6 @@ const Requests = (() => {
     return 'sms:' + number + (ios ? '&' : '?') + 'body=' + encodeURIComponent(message);
   }
 
-  return { routes, conditions, tomorrow, recipientError, errors, booking, sms };
+  return { routes, conditions, tomorrow, recipientError, locationError, errors, booking, sms };
 })();
 if (typeof module !== 'undefined') module.exports = Requests;

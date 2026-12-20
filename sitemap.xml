@@ -1,8 +1,24 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://cassutotech.com/</loc>
-    <changefreq>monthly</changefreq>
-    <priority>1.0</priority>
-  </url>
+  <url><loc>https://cassutotech.com/</loc></url>
+  <url><loc>https://cassutotech.com/services.html</loc></url>
+  <url><loc>https://cassutotech.com/computer.html</loc></url>
+  <url><loc>https://cassutotech.com/wifi.html</loc></url>
+  <url><loc>https://cassutotech.com/printer.html</loc></url>
+  <url><loc>https://cassutotech.com/gaming.html</loc></url>
+  <url><loc>https://cassutotech.com/smart-home.html</loc></url>
+  <url><loc>https://cassutotech.com/business.html</loc></url>
+  <url><loc>https://cassutotech.com/remote.html</loc></url>
+  <url><loc>https://cassutotech.com/about.html</loc></url>
+  <url><loc>https://cassutotech.com/pricing.html</loc></url>
+  <url><loc>https://cassutotech.com/privacy.html</loc></url>
+  <url><loc>https://cassutotech.com/accessibility.html</loc></url>
+  <url><loc>https://cassutotech.com/resources.html</loc></url>
+  <url><loc>https://cassutotech.com/slow.html</loc></url>
+  <url><loc>https://cassutotech.com/drops.html</loc></url>
+  <url><loc>https://cassutotech.com/offline.html</loc></url>
+  <url><loc>https://cassutotech.com/buying.html</loc></url>
+  <url><loc>https://cassutotech.com/scams.html</loc></url>
+  <url><loc>https://cassutotech.com/prep.html</loc></url>
+  <url><loc>https://cassutotech.com/support.html</loc></url>
 </urlset>
